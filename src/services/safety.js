@@ -3,9 +3,8 @@ const NEGATED_CALL_PATTERNS = [
   /\b(?:mat|nahi|nahin|na|don't|dont|do not|never)\b.{0,45}\b(?:call|phone|dial)\b/i,
   /\b(?:call|phone|dial)\s+(?:mat|nahi|nahin)\b/i,
   /\b(?:i am|i'm)\s+not\s+(?:saying|asking|telling)\b.{0,50}\b(?:call|phone|dial)\b/i,
-  /\b(?:nahin|nahi)\s+bol\s+raha\b/i,
-  /\b(?:कॉल|फोन)\b.{0,30}\b(?:मत|नहीं|ना)\b/u,
-  /\b(?:मत|नहीं|ना)\b.{0,30}\b(?:कॉल|फोन)\b/u
+  /(?:कॉल|फोन).{0,30}(?:मत|नहीं|ना)/u,
+  /(?:मत|नहीं|ना).{0,30}(?:कॉल|फोन)/u
 ];
 
 /** True means the text explicitly rejects or negates a call. */
