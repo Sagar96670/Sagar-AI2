@@ -64,12 +64,12 @@ If `BACKEND_TOKEN` is not set on the server, omit the Authorization header. If i
 
 ## Connect Sagar-AI Android app
 
-In Sagar-AI **Settings → OpenAI / Custom API** (wording may vary by app build), enter:
+For a client that supports a configurable OpenAI-compatible Chat Completions endpoint, use:
 
 - **Base URL:** `https://YOUR-SERVICE.up.railway.app/v1` (or your Render domain followed by `/v1`)
 - **Model:** `sagar-ai-local`
 
-Use the HTTPS URL of your deployed service; do not include `/chat/completions` in the Base URL. If the Android app has a separate API-key field and the backend has `BACKEND_TOKEN` enabled, enter the same token there only if the app sends it as a Bearer token. Otherwise leave `BACKEND_TOKEN` unset until client-side token support is configured.
+Do not append `/chat/completions` to the Base URL. **Android integration note:** the current `Sagar-AI` main-branch client still calls its fixed OpenAI Responses API endpoint and does not currently expose a configurable Chat Completions Base URL in Settings. Therefore, deploying this backend alone does not connect that existing APK yet; the Android client needs a follow-up change to support this Base URL and Chat Completions protocol (or this backend needs a Responses-compatible adapter and the app needs a configurable host). If `BACKEND_TOKEN` is enabled, the Android client must send it as a Bearer token; otherwise leave it unset until that client-side token setting is available.
 
 ## Optional upstream model
 
